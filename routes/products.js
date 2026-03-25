@@ -57,6 +57,17 @@ router.post('/', async function (req, res, next) {
     category: req.body.category
   })
   await newProduct.save();
+
+  try {
+    let inventoryModel = require('../schemas/inventory');
+    let newInventory = new inventoryModel({
+      product: newProduct._id
+    });
+    await newInventory.save();
+  } catch (err) {
+    console.error("Error creating inventory:", err);
+  }
+
   res.send(newProduct)
 })
 router.put('/:id', async function (req, res, next) {
